@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-02
+
 ### Added
 
 - A device per watched FlixBus bus station, towards one to five destination
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 - A _Get the next buses_ scene action, with a sentence ready to send.
 - Texts and documentation in English, French, German and Spanish.
 
-[Unreleased]: https://github.com/guim31/gladys-flixbus/commits/main
+[Unreleased]: https://github.com/guim31/gladys-flixbus/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/guim31/gladys-flixbus/releases/tag/v1.0.0
