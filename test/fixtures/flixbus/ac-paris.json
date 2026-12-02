@@ -1,0 +1,291 @@
+[
+  {
+    "score": 57.53847,
+    "country": "fr",
+    "has_train_station": false,
+    "district": "Île-de-France",
+    "name": "Paris",
+    "legacy_id": 2015,
+    "subdivision_code": null,
+    "location": { "lon": 2.380503, "lat": 48.835334 },
+    "timezone_offset_seconds": 3600,
+    "id": "40de8964-8646-11e6-9066-549f350fcb0c",
+    "stations": [
+      {
+        "name": "Paris - Aéroport CDG",
+        "legacy_id": 99443,
+        "id": "da105475-029e-47d0-9439-3d71aae6b646",
+        "importance_order": 16,
+        "is_train": false
+      },
+      {
+        "name": "Paris - Saint-Denis",
+        "legacy_id": 20818,
+        "id": "9dc244f1-63d4-4db1-afbd-a10cc0377464",
+        "importance_order": 22,
+        "is_train": false
+      },
+      {
+        "name": "Paris - Levallois",
+        "legacy_id": 24768,
+        "id": "721ef9b1-9799-41db-8825-d5cd5b3c7d7d",
+        "importance_order": 19,
+        "is_train": false
+      },
+      {
+        "name": "Paris (Bercy Seine)",
+        "legacy_id": 11558,
+        "id": "dcc5426b-9603-11e6-9066-549f350fcb0c",
+        "importance_order": 26,
+        "is_train": false
+      },
+      {
+        "name": "Paris - Champigny",
+        "legacy_id": 17228,
+        "id": "20fcedfd-e08f-4eef-8430-5d46431f473c",
+        "importance_order": 20,
+        "is_train": false
+      },
+      {
+        "name": "Paris - La Défense",
+        "legacy_id": 6188,
+        "id": "dcc19631-9603-11e6-9066-549f350fcb0c",
+        "importance_order": 24,
+        "is_train": false
+      },
+      {
+        "name": "Paris (Porte Maillot)",
+        "legacy_id": 2365,
+        "id": "dcbd8ba2-9603-11e6-9066-549f350fcb0c",
+        "importance_order": 25,
+        "is_train": false
+      },
+      {
+        "name": "Paris - Massy",
+        "legacy_id": 4578,
+        "id": "dcc0b0b8-9603-11e6-9066-549f350fcb0c",
+        "importance_order": 21,
+        "is_train": false
+      },
+      {
+        "name": "Paris (Pont de Sèvres)",
+        "legacy_id": 33211,
+        "id": "7f6214cd-95d7-4bbf-8283-55af226fa33a",
+        "importance_order": 23,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 17.552706,
+    "country": "fr",
+    "has_train_station": false,
+    "district": "Île-de-France",
+    "name": "Aéroport de Paris-Charles-de-Gaulle",
+    "legacy_id": 23631,
+    "subdivision_code": null,
+    "location": { "lon": 2.559264, "lat": 49.010674 },
+    "timezone_offset_seconds": 3600,
+    "id": "472ef68b-be37-43d2-94ce-72d570493e52",
+    "stations": [
+      {
+        "name": "Paris - Aéroport CDG",
+        "legacy_id": 4168,
+        "id": "dcc05c30-9603-11e6-9066-549f350fcb0c",
+        "importance_order": 100,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 17.545298,
+    "country": "fr",
+    "has_train_station": false,
+    "district": "Île-de-France",
+    "name": "Aéroport de Paris-Orly",
+    "legacy_id": 23641,
+    "subdivision_code": null,
+    "location": { "lon": 2.3652472, "lat": 48.7262433 },
+    "timezone_offset_seconds": 3600,
+    "id": "c8a78d2c-db12-4eb3-a20e-d41e2695b20d",
+    "stations": [
+      {
+        "name": "Aéroport Paris Orly",
+        "legacy_id": 12818,
+        "id": "bb8595cd-a014-44f8-a636-79c4eee67290",
+        "importance_order": 0,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 15.532589,
+    "country": "fr",
+    "has_train_station": false,
+    "district": null,
+    "name": "Disneyland Paris",
+    "legacy_id": 28841,
+    "subdivision_code": null,
+    "location": { "lon": 2.7838265, "lat": 48.8671769 },
+    "timezone_offset_seconds": 3600,
+    "id": "819b9c34-3aba-4ec4-856b-eeec3fa07308",
+    "stations": [
+      {
+        "name": "Disneyland Paris - Chessy",
+        "legacy_id": 38391,
+        "id": "4aee50c3-ad4b-4c61-8572-896e31e78b5f",
+        "importance_order": 0,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 15.505819,
+    "country": "fr",
+    "has_train_station": false,
+    "district": null,
+    "name": "Aéroport de Paris-Beauvais",
+    "legacy_id": 150523,
+    "subdivision_code": null,
+    "location": { "lon": 2.10805, "lat": 49.45989 },
+    "timezone_offset_seconds": 3600,
+    "id": "cabc21df-73f8-488f-863d-6a1cb8c20901",
+    "stations": [
+      {
+        "name": "Paris Aéroport Beauvais",
+        "legacy_id": 182093,
+        "id": "7595d2c3-e3e1-4d1d-9547-856c820af00c",
+        "importance_order": 0,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 13.8838005,
+    "country": "fr",
+    "has_train_station": false,
+    "district": null,
+    "name": "Paris Charles de Gaulle Airport Train Station",
+    "legacy_id": null,
+    "subdivision_code": null,
+    "location": { "lon": 2.572365614, "lat": 49.00442568 },
+    "timezone_offset_seconds": 3600,
+    "id": "e2768827-6d98-479f-afb5-d1836b65e996",
+    "stations": [],
+    "is_flixbus_city": false
+  },
+  {
+    "score": 13.591371,
+    "country": "us",
+    "has_train_station": false,
+    "district": null,
+    "name": "Lafayette, LA",
+    "legacy_id": 28661,
+    "subdivision_code": "US-LA",
+    "location": { "lon": -92.0198427, "lat": 30.2240897 },
+    "timezone_offset_seconds": -21600,
+    "id": "0d45bee9-e968-4326-b551-68526031282e",
+    "stations": [
+      {
+        "name": "Lafayette Transit System",
+        "legacy_id": 74673,
+        "id": "69d4fabf-9a36-45f3-b65b-c4b753b84508",
+        "importance_order": 100,
+        "is_train": false
+      },
+      {
+        "name": "Lafayette",
+        "legacy_id": 38231,
+        "id": "8b80cbb9-c6cf-49ae-97f2-7fac63298482",
+        "importance_order": 95,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 13.591371,
+    "country": "us",
+    "has_train_station": false,
+    "district": null,
+    "name": "Baton Rouge, LA",
+    "legacy_id": 26301,
+    "subdivision_code": "US-LA",
+    "location": { "lon": -91.1871466, "lat": 30.4514677 },
+    "timezone_offset_seconds": -21600,
+    "id": "3dd15536-54b7-4f47-a120-bb6372458d51",
+    "stations": [
+      {
+        "name": "Baton Rouge Bus Station",
+        "legacy_id": 72043,
+        "id": "775d061d-3833-4263-a600-79e9ac0e87d6",
+        "importance_order": 100,
+        "is_train": false
+      },
+      {
+        "name": "Baton Rouge (Chevron)",
+        "legacy_id": 72053,
+        "id": "c53dd351-4f45-4e4b-b2ad-0278d2a22709",
+        "importance_order": 90,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 12.515925,
+    "country": "us",
+    "has_train_station": false,
+    "district": null,
+    "name": "La Nouvelle-Orléans, LA",
+    "legacy_id": 26291,
+    "subdivision_code": "US-LA",
+    "location": { "lon": -90.0715323, "lat": 29.9510658 },
+    "timezone_offset_seconds": -21600,
+    "id": "47d53f95-63ba-4349-bf70-3449938e405b",
+    "stations": [
+      {
+        "name": "New Orleans Bus Station",
+        "legacy_id": 75713,
+        "id": "00a18e5c-8da5-4f97-9000-590e19d0f2b5",
+        "importance_order": 100,
+        "is_train": false
+      },
+      {
+        "name": "New Orleans International Airport",
+        "legacy_id": 75723,
+        "id": "4f6a99b2-7419-45fb-b68d-e92277750585",
+        "importance_order": 90,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 12.219174,
+    "country": "us",
+    "has_train_station": false,
+    "district": null,
+    "name": "Shreveport, LA",
+    "legacy_id": 26971,
+    "subdivision_code": "US-LA",
+    "location": { "lon": -93.7501789, "lat": 32.5251516 },
+    "timezone_offset_seconds": -21600,
+    "id": "e08c9c19-e390-4612-9130-8713ed47606f",
+    "stations": [
+      {
+        "name": "Shreveport Bus Station",
+        "legacy_id": 77143,
+        "id": "b987d31c-d740-4ae0-a011-3f64e753e768",
+        "importance_order": 100,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  }
+]

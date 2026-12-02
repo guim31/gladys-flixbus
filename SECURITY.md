@@ -30,6 +30,11 @@ Gladys before reporting a problem.
 
 In scope: the code of this repository and the Docker image it publishes.
 
+The integration stores only the watched stations and their destinations in
+`/data/watch.json`; it holds no secret, no account and no personal data. It
+only makes outgoing HTTPS requests to `global.api.flixbus.com` (no key) and to
+Gladys; it opens no port.
+
 Out of scope: Gladys Assistant itself (see its
 [security policy](https://github.com/GladysAssistant/Gladys/security/policy)),
-and the third-party services and devices the integration talks to.
+and the FlixBus services the integration reads.

@@ -1,177 +1,849 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "FlixBus",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Next FlixBus coaches from your bus stations: departure times, countdown, seats left.",
+    "fr": "Prochains cars FlixBus de vos gares routières : horaires, compte à rebours, places restantes.",
+    "de": "Nächste FlixBus-Fernbusse deiner Busbahnhöfe: Abfahrtszeiten, Countdown, freie Plätze.",
+    "es": "Próximos autobuses FlixBus de sus estaciones: horarios, cuenta atrás y plazas libres."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
-  "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
-  "transports": ["local", "cloud"],
+  "docker_image": "ghcr.io/guim31/gladys-flixbus:1.0.0",
+  "gladys_version": ">=5.3.0",
+  "cover_image": "https://raw.githubusercontent.com/guim31/gladys-flixbus/main/cover.png",
+  "categories": ["services"],
+  "countries": [
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "AT",
+    "BE",
+    "NL",
+    "CH",
+    "PL",
+    "CZ",
+    "HR",
+    "PT",
+    "DK",
+    "SE",
+    "US"
+  ],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "How it works",
+        "fr": "Comment ça marche",
+        "de": "So funktioniert es",
+        "es": "Cómo funciona"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Watch bus stations and their destinations with the actions below, then create their devices in the Discover tab. Everything comes from the public FlixBus website API: no account, no key. Scheduled times and seats only: FlixBus does not publish delays without a key.",
+        "fr": "Suivez des gares routières et leurs destinations avec les actions ci-dessous, puis créez leurs appareils dans l'onglet Découverte. Tout vient de l'API publique du site FlixBus : ni compte, ni clé. Horaires prévus et places seulement : FlixBus ne publie pas les retards sans clé.",
+        "de": "Verfolge Busbahnhöfe und ihre Ziele mit den Aktionen unten und lege dann ihre Geräte im Tab „Entdecken“ an. Alles stammt aus der öffentlichen API der FlixBus-Website: kein Konto, kein Schlüssel. Nur Fahrplanzeiten und Plätze: Verspätungen gibt FlixBus ohne Schlüssel nicht heraus.",
+        "es": "Siga estaciones de autobuses y sus destinos con las acciones de abajo y luego cree sus dispositivos en la pestaña Descubrir. Todo procede de la API pública del sitio de FlixBus: sin cuenta ni clave. Solo horarios previstos y plazas: FlixBus no publica los retrasos sin clave."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/guim31/gladys-flixbus/blob/main/docs/en.md",
+          "label": {
+            "en": "Setup guide",
+            "fr": "Guide de configuration",
+            "de": "Einrichtungsanleitung",
+            "es": "Guía de configuración"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "language",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Language of the texts",
+        "fr": "Langue des textes",
+        "de": "Sprache der Texte",
+        "es": "Idioma de los textos"
+      },
+      "description": {
+        "en": "Language of the feature names and of the texts sent to your scenes. Feature names are set when a device is created.",
+        "fr": "Langue des noms de fonctionnalités et des textes envoyés à vos scènes. Les noms sont fixés à la création d'un appareil.",
+        "de": "Sprache der Funktionsnamen und der Texte für deine Szenen. Die Namen werden beim Anlegen eines Geräts festgelegt.",
+        "es": "Idioma de los nombres de las funciones y de los textos enviados a sus escenas. Los nombres se fijan al crear un dispositivo."
+      },
       "required": false,
-      "default": "celsius",
+      "default": "fr",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "refresh_interval",
+      "type": "select",
+      "label": {
+        "en": "Refresh interval",
+        "fr": "Intervalle de rafraîchissement",
+        "de": "Aktualisierungsintervall",
+        "es": "Intervalo de actualización"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often FlixBus is read: one search per destination (two near midnight). The countdowns go on every minute in between.",
+        "fr": "Fréquence de lecture de FlixBus : une recherche par destination (deux vers minuit). Les comptes à rebours avancent chaque minute entre deux lectures.",
+        "de": "Wie oft FlixBus gelesen wird: eine Suche pro Ziel (zwei gegen Mitternacht). Die Countdowns laufen dazwischen jede Minute weiter.",
+        "es": "Frecuencia de lectura de FlixBus: una búsqueda por destino (dos hacia medianoche). Las cuentas atrás avanzan cada minuto entre lecturas."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "600",
+      "options": [
+        {
+          "value": "300",
+          "label": {
+            "en": "5 minutes",
+            "fr": "5 minutes",
+            "de": "5 Minuten",
+            "es": "5 minutos"
+          }
+        },
+        {
+          "value": "600",
+          "label": {
+            "en": "10 minutes",
+            "fr": "10 minutes",
+            "de": "10 Minuten",
+            "es": "10 minutos"
+          }
+        },
+        {
+          "value": "900",
+          "label": {
+            "en": "15 minutes",
+            "fr": "15 minutes",
+            "de": "15 Minuten",
+            "es": "15 minutos"
+          }
+        },
+        {
+          "value": "1800",
+          "label": {
+            "en": "30 minutes",
+            "fr": "30 minutes",
+            "de": "30 Minuten",
+            "es": "30 minutos"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "search_stations",
+      "label": {
+        "en": "Find a station",
+        "fr": "Chercher une gare",
+        "de": "Bahnhof suchen",
+        "es": "Buscar una estación"
+      },
+      "description": {
+        "en": "Lists the FlixBus bus stations of the cities matching a text.",
+        "fr": "Liste les gares routières FlixBus des villes correspondant à un texte.",
+        "de": "Listet die FlixBus-Busbahnhöfe der Städte auf, die zu einem Text passen.",
+        "es": "Muestra las estaciones FlixBus de las ciudades que coinciden con un texto."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
-          "key": "device",
+          "key": "query",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "City or station name",
+            "fr": "Nom de la ville ou de la gare",
+            "de": "Name der Stadt oder des Bahnhofs",
+            "es": "Nombre de la ciudad o de la estación"
+          },
+          "placeholder": {
+            "en": "e.g. Toulouse",
+            "fr": "ex. Toulouse",
+            "de": "z. B. Toulouse",
+            "es": "p. ej. Toulouse"
+          }
+        }
+      ]
+    },
+    {
+      "key": "add_station",
+      "label": {
+        "en": "Watch a station",
+        "fr": "Suivre une gare",
+        "de": "Bahnhof verfolgen",
+        "es": "Seguir una estación"
+      },
+      "description": {
+        "en": "Watches the buses from a station to a destination city. Run it again to add up to 5 destinations.",
+        "fr": "Suit les cars d'une gare vers une ville de destination. Relancez-la pour ajouter jusqu'à 5 destinations.",
+        "de": "Verfolgt die Busse von einem Bahnhof in eine Zielstadt. Starte sie erneut für bis zu 5 Ziele.",
+        "es": "Sigue los autobuses de una estación hacia una ciudad de destino. Vuelva a ejecutarla para añadir hasta 5 destinos."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "station",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Bus station or city",
+            "fr": "Gare routière ou ville",
+            "de": "Busbahnhof oder Stadt",
+            "es": "Estación de autobuses o ciudad"
+          },
+          "placeholder": {
+            "en": "e.g. Paris (Bercy Seine)",
+            "fr": "ex. Paris (Bercy Seine)",
+            "de": "z. B. Paris (Bercy Seine)",
+            "es": "p. ej. Paris (Bercy Seine)"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Destination city",
+            "fr": "Ville de destination",
+            "de": "Zielstadt",
+            "es": "Ciudad de destino"
+          },
+          "placeholder": {
+            "en": "e.g. Lyon",
+            "fr": "ex. Lyon",
+            "de": "z. B. Lyon",
+            "es": "p. ej. Lyon"
+          }
+        }
+      ]
+    },
+    {
+      "key": "remove_station",
+      "label": {
+        "en": "Stop watching a station",
+        "fr": "Ne plus suivre une gare",
+        "de": "Bahnhof nicht mehr verfolgen",
+        "es": "Dejar de seguir una estación"
+      },
+      "description": {
+        "en": "Removes a destination, or the whole station when no destination is given. Its device stays in Gladys until you delete it.",
+        "fr": "Retire une destination, ou toute la gare sans destination. Son appareil reste dans Gladys jusqu'à ce que vous le supprimiez.",
+        "de": "Entfernt ein Ziel oder ohne Ziel den ganzen Bahnhof. Sein Gerät bleibt in Gladys, bis du es löschst.",
+        "es": "Elimina un destino, o toda la estación si no se indica destino. Su dispositivo permanece en Gladys hasta que lo elimine."
+      },
+      "fields": [
+        {
+          "key": "name",
+          "type": "string",
+          "required": true,
+          "label": {
+            "en": "Station name shown in the status",
+            "fr": "Nom de la gare affiché dans l'état",
+            "de": "Name des Bahnhofs aus dem Status",
+            "es": "Nombre de la estación mostrado en el estado"
+          },
+          "placeholder": {
+            "en": "e.g. Paris (Bercy Seine)",
+            "fr": "ex. Paris (Bercy Seine)",
+            "de": "z. B. Paris (Bercy Seine)",
+            "es": "p. ej. Paris (Bercy Seine)"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "required": false,
+          "label": {
+            "en": "Destination (empty: the whole station)",
+            "fr": "Destination (vide : toute la gare)",
+            "de": "Ziel (leer: der ganze Bahnhof)",
+            "es": "Destino (vacío: toda la estación)"
+          },
+          "placeholder": {
+            "en": "e.g. Lyon",
+            "fr": "ex. Lyon",
+            "de": "z. B. Lyon",
+            "es": "p. ej. Lyon"
+          }
+        }
+      ]
+    },
+    {
+      "key": "status",
+      "label": {
+        "en": "Status",
+        "fr": "État",
+        "de": "Status",
+        "es": "Estado"
+      },
+      "description": {
+        "en": "Lists the watched stations, their destinations and the last read of FlixBus.",
+        "fr": "Liste les gares suivies, leurs destinations et la dernière lecture de FlixBus.",
+        "de": "Listet die verfolgten Bahnhöfe, ihre Ziele und die letzte Abfrage von FlixBus auf.",
+        "es": "Muestra las estaciones seguidas, sus destinos y la última lectura de FlixBus."
+      }
+    }
+  ],
+  "widgets": [
+    {
+      "key": "departures",
+      "label": {
+        "en": "Next FlixBus",
+        "fr": "Prochains FlixBus",
+        "de": "Nächste FlixBus",
+        "es": "Próximos FlixBus"
+      },
+      "description": {
+        "en": "The next buses of a station, coloured by the seats left, sold-out buses included.",
+        "fr": "Les prochains cars d'une gare, colorés selon les places restantes, cars complets compris.",
+        "de": "Die nächsten Busse eines Bahnhofs, nach freien Plätzen eingefärbt, mit ausgebuchten Bussen.",
+        "es": "Los próximos autobuses de una estación, coloreados según las plazas libres, con los completos."
+      },
+      "icon": "clock",
+      "settings": [
+        {
+          "key": "station",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          }
+        },
+        {
+          "key": "rows",
+          "type": "select",
+          "required": false,
+          "default": "5",
+          "label": {
+            "en": "Departures shown",
+            "fr": "Départs affichés",
+            "de": "Angezeigte Abfahrten",
+            "es": "Salidas mostradas"
+          },
+          "options": [
+            {
+              "value": "3",
+              "label": {
+                "en": "3",
+                "fr": "3",
+                "de": "3",
+                "es": "3"
+              }
+            },
+            {
+              "value": "5",
+              "label": {
+                "en": "5",
+                "fr": "5",
+                "de": "5",
+                "es": "5"
+              }
+            },
+            {
+              "value": "8",
+              "label": {
+                "en": "8",
+                "fr": "8",
+                "de": "8",
+                "es": "8"
+              }
+            },
+            {
+              "value": "10",
+              "label": {
+                "en": "10",
+                "fr": "10",
+                "de": "10",
+                "es": "10"
+              }
+            }
+          ]
+        },
+        {
+          "key": "show_legend",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "label": {
+            "en": "Show the legend",
+            "fr": "Afficher la légende",
+            "de": "Legende anzeigen",
+            "es": "Mostrar la leyenda"
+          }
+        },
+        {
+          "key": "show_sold_out",
+          "type": "boolean",
+          "required": false,
+          "default": true,
+          "label": {
+            "en": "Show the sold-out buses",
+            "fr": "Afficher les cars complets",
+            "de": "Ausgebuchte Busse anzeigen",
+            "es": "Mostrar los autobuses completos"
+          }
         }
       ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "departure_soon",
+      "label": {
+        "en": "Time to leave",
+        "fr": "Il est temps de partir",
+        "de": "Zeit zu gehen",
+        "es": "Hora de salir"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A bus leaves a watched station in the chosen number of minutes: once per bus.",
+        "fr": "Un car part d'une gare suivie dans le nombre de minutes choisi : une fois par car.",
+        "de": "Ein Bus fährt in der gewählten Anzahl Minuten von einem verfolgten Bahnhof ab: einmal pro Bus.",
+        "es": "Un autobús sale de una estación seguida en el número de minutos elegido: una vez por autobús."
       },
       "fields": [
         {
-          "key": "device",
+          "key": "station",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "required": true,
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "threshold",
+          "type": "select",
+          "required": true,
+          "label": {
+            "en": "Leaves in",
+            "fr": "Part dans",
+            "de": "Fährt ab in",
+            "es": "Sale en"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "5",
+              "label": {
+                "en": "5 min",
+                "fr": "5 min",
+                "de": "5 Min.",
+                "es": "5 min"
+              }
+            },
+            {
+              "value": "10",
+              "label": {
+                "en": "10 min",
+                "fr": "10 min",
+                "de": "10 Min.",
+                "es": "10 min"
+              }
+            },
+            {
+              "value": "15",
+              "label": {
+                "en": "15 min",
+                "fr": "15 min",
+                "de": "15 Min.",
+                "es": "15 min"
+              }
+            },
+            {
+              "value": "20",
+              "label": {
+                "en": "20 min",
+                "fr": "20 min",
+                "de": "20 Min.",
+                "es": "20 min"
+              }
+            },
+            {
+              "value": "30",
+              "label": {
+                "en": "30 min",
+                "fr": "30 min",
+                "de": "30 Min.",
+                "es": "30 min"
+              }
+            },
+            {
+              "value": "45",
+              "label": {
+                "en": "45 min",
+                "fr": "45 min",
+                "de": "45 Min.",
+                "es": "45 min"
+              }
+            },
+            {
+              "value": "60",
+              "label": {
+                "en": "60 min",
+                "fr": "60 min",
+                "de": "60 Min.",
+                "es": "60 min"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "station_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "arrival_station",
+          "type": "string",
+          "label": {
+            "en": "Arrival station",
+            "fr": "Gare d'arrivée",
+            "de": "Zielhaltestelle",
+            "es": "Estación de llegada"
+          }
+        },
+        {
+          "key": "departure_time",
+          "type": "string",
+          "label": {
+            "en": "Departure time",
+            "fr": "Heure de départ",
+            "de": "Abfahrtszeit",
+            "es": "Hora de salida"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes to wait",
+            "fr": "Minutes d'attente",
+            "de": "Wartezeit in Minuten",
+            "es": "Minutos de espera"
+          }
+        },
+        {
+          "key": "seats",
+          "type": "number",
+          "label": {
+            "en": "Seats left",
+            "fr": "Places restantes",
+            "de": "Freie Plätze",
+            "es": "Plazas libres"
+          }
+        },
+        {
+          "key": "transfers",
+          "type": "number",
+          "label": {
+            "en": "Changes",
+            "fr": "Correspondances",
+            "de": "Umstiege",
+            "es": "Transbordos"
+          }
+        }
+      ]
+    },
+    {
+      "key": "departure_sold_out",
+      "label": {
+        "en": "Bus sold out",
+        "fr": "Car complet",
+        "de": "Bus ausgebucht",
+        "es": "Autobús completo"
+      },
+      "description": {
+        "en": "A bus of a watched station that still had seats becomes sold out: once per bus.",
+        "fr": "Un car d'une gare suivie qui avait encore des places devient complet : une fois par car.",
+        "de": "Ein Bus eines verfolgten Bahnhofs, der noch Plätze hatte, ist ausgebucht: einmal pro Bus.",
+        "es": "Un autobús de una estación seguida que aún tenía plazas pasa a estar completo: una vez por autobús."
+      },
+      "fields": [
+        {
+          "key": "station",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "station_name",
+          "type": "string",
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "arrival_station",
+          "type": "string",
+          "label": {
+            "en": "Arrival station",
+            "fr": "Gare d'arrivée",
+            "de": "Zielhaltestelle",
+            "es": "Estación de llegada"
+          }
+        },
+        {
+          "key": "departure_time",
+          "type": "string",
+          "label": {
+            "en": "Departure time",
+            "fr": "Heure de départ",
+            "de": "Abfahrtszeit",
+            "es": "Hora de salida"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes to wait",
+            "fr": "Minutes d'attente",
+            "de": "Wartezeit in Minuten",
+            "es": "Minutos de espera"
+          }
+        },
+        {
+          "key": "seats",
+          "type": "number",
+          "label": {
+            "en": "Seats left",
+            "fr": "Places restantes",
+            "de": "Freie Plätze",
+            "es": "Plazas libres"
+          }
+        },
+        {
+          "key": "transfers",
+          "type": "number",
+          "label": {
+            "en": "Changes",
+            "fr": "Correspondances",
+            "de": "Umstiege",
+            "es": "Transbordos"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "get_next_departures",
+      "label": {
+        "en": "Get the next buses",
+        "fr": "Obtenir les prochains cars",
+        "de": "Nächste Busse abrufen",
+        "es": "Obtener los próximos autobuses"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "The next buses of a watched station, as numbers and as a sentence for a message or a speaker.",
+        "fr": "Les prochains cars d'une gare suivie, en nombres et en phrase pour un message ou une enceinte.",
+        "de": "Die nächsten Busse eines verfolgten Bahnhofs, als Zahlen und als Satz für eine Nachricht oder einen Lautsprecher.",
+        "es": "Los próximos autobuses de una estación seguida, como números y como frase para un mensaje o un altavoz."
+      },
       "fields": [
         {
-          "key": "device",
+          "key": "station",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "sentence",
+          "type": "string",
+          "label": {
+            "en": "Sentence",
+            "fr": "Phrase",
+            "de": "Satz",
+            "es": "Frase"
+          }
+        },
+        {
+          "key": "station_name",
+          "type": "string",
+          "label": {
+            "en": "Station",
+            "fr": "Gare",
+            "de": "Bahnhof",
+            "es": "Estación"
+          }
+        },
+        {
+          "key": "destination",
+          "type": "string",
+          "label": {
+            "en": "Destination",
+            "fr": "Destination",
+            "de": "Ziel",
+            "es": "Destino"
+          }
+        },
+        {
+          "key": "arrival_station",
+          "type": "string",
+          "label": {
+            "en": "Arrival station",
+            "fr": "Gare d'arrivée",
+            "de": "Zielhaltestelle",
+            "es": "Estación de llegada"
+          }
+        },
+        {
+          "key": "departure_time",
+          "type": "string",
+          "label": {
+            "en": "Departure time",
+            "fr": "Heure de départ",
+            "de": "Abfahrtszeit",
+            "es": "Hora de salida"
+          }
+        },
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes to the next one",
+            "fr": "Minutes avant le prochain",
+            "de": "Minuten bis zum nächsten",
+            "es": "Minutos hasta el próximo"
+          }
+        },
+        {
+          "key": "following_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes to the following one",
+            "fr": "Minutes avant le suivant",
+            "de": "Minuten bis zum übernächsten",
+            "es": "Minutos hasta el siguiente"
+          }
+        },
+        {
+          "key": "seats",
+          "type": "number",
+          "label": {
+            "en": "Seats left on the next one",
+            "fr": "Places restantes du prochain",
+            "de": "Freie Plätze im nächsten",
+            "es": "Plazas libres del próximo"
+          }
+        },
+        {
+          "key": "sold_out",
+          "type": "number",
+          "label": {
+            "en": "Next one sold out (1 or 0)",
+            "fr": "Prochain complet (1 ou 0)",
+            "de": "Nächster ausgebucht (1 oder 0)",
+            "es": "Próximo completo (1 o 0)"
+          }
+        },
+        {
+          "key": "within_hour",
+          "type": "number",
+          "label": {
+            "en": "Buses within the hour",
+            "fr": "Cars dans l'heure",
+            "de": "Busse in der nächsten Stunde",
+            "es": "Autobuses en la próxima hora"
+          }
         }
       ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
     }
   ]
 }

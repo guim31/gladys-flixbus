@@ -1,0 +1,89 @@
+[
+  {
+    "score": 58.672817,
+    "country": "fr",
+    "has_train_station": false,
+    "district": "Languedoc-Roussillon-Midi-Pyrénées",
+    "name": "Toulouse",
+    "legacy_id": 3728,
+    "subdivision_code": null,
+    "location": { "lat": 43.613382, "lon": 1.452405 },
+    "timezone_offset_seconds": 3600,
+    "id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+    "stations": [
+      {
+        "name": "Toulouse",
+        "legacy_id": 4878,
+        "id": "dcc0e74b-9603-11e6-9066-549f350fcb0c",
+        "importance_order": 100,
+        "is_train": false
+      },
+      {
+        "name": "Toulouse Gare Matabiau",
+        "legacy_id": 91843,
+        "id": "f92dceb1-e04c-46a1-92ae-32fa28823afe",
+        "importance_order": 95,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 52.83892,
+    "country": "es",
+    "has_train_station": false,
+    "district": null,
+    "name": "Tolosa",
+    "legacy_id": 33231,
+    "subdivision_code": null,
+    "location": { "lat": 43.1347544, "lon": -2.0750946 },
+    "timezone_offset_seconds": 3600,
+    "id": "1fd3b92a-8194-47e6-8249-0269d085a640",
+    "stations": [
+      {
+        "name": "Tolosa",
+        "legacy_id": 41601,
+        "id": "e6a91093-99ec-4478-99c2-de51c7f9e3d5",
+        "importance_order": 0,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 20.98563,
+    "country": "fr",
+    "has_train_station": false,
+    "district": "Languedoc-Roussillon-Midi-Pyrénées",
+    "name": "Aéroport de Toulouse-Blagnac",
+    "legacy_id": 23761,
+    "subdivision_code": null,
+    "location": { "lat": 43.6293863, "lon": 1.367682 },
+    "timezone_offset_seconds": 3600,
+    "id": "0bfe5a2b-78fd-4bf7-bc73-c48461040eda",
+    "stations": [
+      {
+        "name": "Aéroport de Toulouse",
+        "legacy_id": 13168,
+        "id": "7f44b7dd-da4d-4e7e-a3a2-ef0356ee358f",
+        "importance_order": 0,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 16.87539,
+    "country": "fr",
+    "has_train_station": false,
+    "district": null,
+    "name": "Toulouse Matabiau Train Station",
+    "legacy_id": null,
+    "subdivision_code": null,
+    "location": { "lat": 43.61121, "lon": 1.453616 },
+    "timezone_offset_seconds": 3600,
+    "id": "6c5f7186-7f4a-43f8-b19c-e57b0339421d",
+    "stations": [],
+    "is_flixbus_city": false
+  }
+]
