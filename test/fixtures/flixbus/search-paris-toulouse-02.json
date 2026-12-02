@@ -1,0 +1,402 @@
+{
+  "response_uuid": "9dbaa4d3-c3d0-4921-9425-ef892efc1801",
+  "trips": [
+    {
+      "departure_city_id": "40de8964-8646-11e6-9066-549f350fcb0c",
+      "arrival_city_id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+      "date": "2026-12-02T00:00:00+01:00",
+      "results": {
+        "direct:df81cf37-d39c-432b-9656-d9fb7b141b6d:dcbd8ba2-9603-11e6-9066-549f350fcb0c:dcc0e74b-9603-11e6-9066-549f350fcb0c": {
+          "uid": "direct:df81cf37-d39c-432b-9656-d9fb7b141b6d:dcbd8ba2-9603-11e6-9066-549f350fcb0c:dcc0e74b-9603-11e6-9066-549f350fcb0c",
+          "status": "available",
+          "transfer_type": "Direct",
+          "transfer_type_key": "direct",
+          "provider": "flixbus",
+          "departure": {
+            "date": "2026-12-02T20:50:00+01:00",
+            "city_id": "40de8964-8646-11e6-9066-549f350fcb0c",
+            "station_id": "dcbd8ba2-9603-11e6-9066-549f350fcb0c"
+          },
+          "arrival": {
+            "date": "2026-12-03T06:40:00+01:00",
+            "city_id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+            "station_id": "dcc0e74b-9603-11e6-9066-549f350fcb0c"
+          },
+          "duration": { "hours": 9, "minutes": 50 },
+          "price": {
+            "total": 43.99,
+            "original": 43.99,
+            "average": 43.99,
+            "total_with_platform_fee": 45.38,
+            "average_with_platform_fee": 45.38
+          },
+          "remaining": {
+            "seats_left_at_price": null,
+            "seats": null,
+            "bike_slots": 0,
+            "capacity": "low"
+          },
+          "available": { "seats": 14, "bike_slots": 0 },
+          "legs": [
+            {
+              "ride_id": "df81cf37-d39c-432b-9656-d9fb7b141b6d",
+              "departure": {
+                "date": "2026-12-02T20:50:00+01:00",
+                "city_id": "40de8964-8646-11e6-9066-549f350fcb0c",
+                "station_id": "dcbd8ba2-9603-11e6-9066-549f350fcb0c"
+              },
+              "arrival": {
+                "date": "2026-12-03T06:40:00+01:00",
+                "city_id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+                "station_id": "dcc0e74b-9603-11e6-9066-549f350fcb0c"
+              },
+              "means_of_transport": "bus",
+              "amenities": ["WIFI", "POWER_SOCKETS"],
+              "is_marketplace": false,
+              "operator_id": "flixfra",
+              "brand_id": "a18f138c-68fa-4b45-a42f-adb0378e10d3",
+              "sub_brand_id": null,
+              "vehicle_details": [],
+              "layout_configuration": [],
+              "cheapest_seat": null,
+              "seat_types": []
+            }
+          ],
+          "messages": [],
+          "restrictions": {
+            "sale_restriction": false,
+            "info_title": "",
+            "info_title_hint": "",
+            "info_message": "",
+            "bikes_allowed": true,
+            "wheelchair_status": "unknown"
+          },
+          "intermediate_stations_count": 0
+        },
+        "direct:df81cf37-d39c-432b-9656-d9fb7b141b6d:dcc0b0b8-9603-11e6-9066-549f350fcb0c:dcc0e74b-9603-11e6-9066-549f350fcb0c": {
+          "uid": "direct:df81cf37-d39c-432b-9656-d9fb7b141b6d:dcc0b0b8-9603-11e6-9066-549f350fcb0c:dcc0e74b-9603-11e6-9066-549f350fcb0c",
+          "status": "available",
+          "transfer_type": "Direct",
+          "transfer_type_key": "direct",
+          "provider": "flixbus",
+          "departure": {
+            "date": "2026-12-02T21:30:00+01:00",
+            "city_id": "40de8964-8646-11e6-9066-549f350fcb0c",
+            "station_id": "dcc0b0b8-9603-11e6-9066-549f350fcb0c"
+          },
+          "arrival": {
+            "date": "2026-12-03T06:40:00+01:00",
+            "city_id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+            "station_id": "dcc0e74b-9603-11e6-9066-549f350fcb0c"
+          },
+          "duration": { "hours": 9, "minutes": 10 },
+          "price": {
+            "total": 43.99,
+            "original": 43.99,
+            "average": 43.99,
+            "total_with_platform_fee": 45.38,
+            "average_with_platform_fee": 45.38
+          },
+          "remaining": {
+            "seats_left_at_price": null,
+            "seats": null,
+            "bike_slots": 0,
+            "capacity": "low"
+          },
+          "available": { "seats": 14, "bike_slots": 0 },
+          "legs": [
+            {
+              "ride_id": "df81cf37-d39c-432b-9656-d9fb7b141b6d",
+              "departure": {
+                "date": "2026-12-02T21:30:00+01:00",
+                "city_id": "40de8964-8646-11e6-9066-549f350fcb0c",
+                "station_id": "dcc0b0b8-9603-11e6-9066-549f350fcb0c"
+              },
+              "arrival": {
+                "date": "2026-12-03T06:40:00+01:00",
+                "city_id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+                "station_id": "dcc0e74b-9603-11e6-9066-549f350fcb0c"
+              },
+              "means_of_transport": "bus",
+              "amenities": ["WIFI", "POWER_SOCKETS"],
+              "is_marketplace": false,
+              "operator_id": "flixfra",
+              "brand_id": "a18f138c-68fa-4b45-a42f-adb0378e10d3",
+              "sub_brand_id": null,
+              "vehicle_details": [],
+              "layout_configuration": [],
+              "cheapest_seat": null,
+              "seat_types": []
+            }
+          ],
+          "messages": [],
+          "restrictions": {
+            "sale_restriction": false,
+            "info_title": "",
+            "info_title_hint": "",
+            "info_message": "",
+            "bikes_allowed": true,
+            "wheelchair_status": "unknown"
+          },
+          "intermediate_stations_count": 0
+        },
+        "direct:33b97843-194c-41f3-b890-46dc4ab7f114:dcc5426b-9603-11e6-9066-549f350fcb0c:dcc0e74b-9603-11e6-9066-549f350fcb0c": {
+          "uid": "direct:33b97843-194c-41f3-b890-46dc4ab7f114:dcc5426b-9603-11e6-9066-549f350fcb0c:dcc0e74b-9603-11e6-9066-549f350fcb0c",
+          "status": "available",
+          "transfer_type": "Direct",
+          "transfer_type_key": "direct",
+          "provider": "flixbus",
+          "departure": {
+            "date": "2026-12-02T23:50:00+01:00",
+            "city_id": "40de8964-8646-11e6-9066-549f350fcb0c",
+            "station_id": "dcc5426b-9603-11e6-9066-549f350fcb0c"
+          },
+          "arrival": {
+            "date": "2026-12-03T09:20:00+01:00",
+            "city_id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+            "station_id": "dcc0e74b-9603-11e6-9066-549f350fcb0c"
+          },
+          "duration": { "hours": 9, "minutes": 30 },
+          "price": {
+            "total": 43.99,
+            "original": 43.99,
+            "average": 43.99,
+            "total_with_platform_fee": 45.38,
+            "average_with_platform_fee": 45.38
+          },
+          "remaining": {
+            "seats_left_at_price": 2,
+            "seats": null,
+            "bike_slots": 0,
+            "capacity": "low"
+          },
+          "available": { "seats": 8, "bike_slots": 0 },
+          "legs": [
+            {
+              "ride_id": "33b97843-194c-41f3-b890-46dc4ab7f114",
+              "departure": {
+                "date": "2026-12-02T23:50:00+01:00",
+                "city_id": "40de8964-8646-11e6-9066-549f350fcb0c",
+                "station_id": "dcc5426b-9603-11e6-9066-549f350fcb0c"
+              },
+              "arrival": {
+                "date": "2026-12-03T09:20:00+01:00",
+                "city_id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+                "station_id": "dcc0e74b-9603-11e6-9066-549f350fcb0c"
+              },
+              "means_of_transport": "bus",
+              "amenities": ["WIFI", "POWER_SOCKETS"],
+              "is_marketplace": false,
+              "operator_id": "flixfra",
+              "brand_id": "a18f138c-68fa-4b45-a42f-adb0378e10d3",
+              "sub_brand_id": null,
+              "vehicle_details": [],
+              "layout_configuration": [{ "column_layout": "TWO_TWO", "deck": 0 }],
+              "cheapest_seat": "SEATER",
+              "seat_types": [{ "seat_type_key": "SEATER", "seat_type": "SEATER" }]
+            }
+          ],
+          "messages": {
+            "from": "Entre 00h00 et 05h00, l'accès à la gare routière de Bercy se fait UNIQUEMENT par la porte 7 située derrière l'espace musculation (côté Parc de Bercy). Prévoyez d'arriver 30 min avant votre départ."
+          },
+          "restrictions": {
+            "sale_restriction": false,
+            "info_title": "",
+            "info_title_hint": "",
+            "info_message": "",
+            "bikes_allowed": true,
+            "wheelchair_status": "unknown"
+          },
+          "intermediate_stations_count": 0
+        },
+        "direct:d455284f-d2db-4726-84f8-12bf31adad04:dcbd8ba2-9603-11e6-9066-549f350fcb0c:dcc0e74b-9603-11e6-9066-549f350fcb0c": {
+          "uid": "direct:d455284f-d2db-4726-84f8-12bf31adad04:dcbd8ba2-9603-11e6-9066-549f350fcb0c:dcc0e74b-9603-11e6-9066-549f350fcb0c",
+          "status": "available",
+          "transfer_type": "Direct",
+          "transfer_type_key": "direct",
+          "provider": "flixbus",
+          "departure": {
+            "date": "2026-12-03T03:15:00+01:00",
+            "city_id": "40de8964-8646-11e6-9066-549f350fcb0c",
+            "station_id": "dcbd8ba2-9603-11e6-9066-549f350fcb0c"
+          },
+          "arrival": {
+            "date": "2026-12-03T12:25:00+01:00",
+            "city_id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+            "station_id": "dcc0e74b-9603-11e6-9066-549f350fcb0c"
+          },
+          "duration": { "hours": 9, "minutes": 10 },
+          "price": {
+            "total": 46.99,
+            "original": 46.99,
+            "average": 46.99,
+            "total_with_platform_fee": 48.38,
+            "average_with_platform_fee": 48.38
+          },
+          "remaining": {
+            "seats_left_at_price": null,
+            "seats": null,
+            "bike_slots": 0,
+            "capacity": "low"
+          },
+          "available": { "seats": 14, "bike_slots": 0 },
+          "legs": [
+            {
+              "ride_id": "d455284f-d2db-4726-84f8-12bf31adad04",
+              "departure": {
+                "date": "2026-12-03T03:15:00+01:00",
+                "city_id": "40de8964-8646-11e6-9066-549f350fcb0c",
+                "station_id": "dcbd8ba2-9603-11e6-9066-549f350fcb0c"
+              },
+              "arrival": {
+                "date": "2026-12-03T12:25:00+01:00",
+                "city_id": "40dfd612-8646-11e6-9066-549f350fcb0c",
+                "station_id": "dcc0e74b-9603-11e6-9066-549f350fcb0c"
+              },
+              "means_of_transport": "bus",
+              "amenities": ["WIFI", "POWER_SOCKETS"],
+              "is_marketplace": false,
+              "operator_id": "flixfra",
+              "brand_id": "a18f138c-68fa-4b45-a42f-adb0378e10d3",
+              "sub_brand_id": null,
+              "vehicle_details": [],
+              "layout_configuration": [{ "column_layout": "TWO_TWO", "deck": 0 }],
+              "cheapest_seat": "SEATER",
+              "seat_types": [{ "seat_type_key": "SEATER", "seat_type": "SEATER" }]
+            }
+          ],
+          "messages": [],
+          "restrictions": {
+            "sale_restriction": false,
+            "info_title": "",
+            "info_title_hint": "",
+            "info_message": "",
+            "bikes_allowed": true,
+            "wheelchair_status": "unknown"
+          },
+          "intermediate_stations_count": 0
+        }
+      },
+      "means_of_transport": ["bus"],
+      "departure": {
+        "earliest_date": "2026-12-02T20:50:00+01:00",
+        "latest_date": "2026-12-03T03:15:00+01:00",
+        "stations": [
+          "dcbd8ba2-9603-11e6-9066-549f350fcb0c",
+          "dcc0b0b8-9603-11e6-9066-549f350fcb0c",
+          "dcc5426b-9603-11e6-9066-549f350fcb0c"
+        ]
+      },
+      "arrival": {
+        "earliest_date": "2026-12-03T06:40:00+01:00",
+        "latest_date": "2026-12-03T12:25:00+01:00",
+        "stations": ["dcc0e74b-9603-11e6-9066-549f350fcb0c"]
+      }
+    }
+  ],
+  "operators": {
+    "flixfra": {
+      "label": "FlixBus France S.A.R.L.",
+      "key": "flixfra",
+      "url": "http://www.flixbus.fr",
+      "address": "18 Rue de Londres, 75009 Paris",
+      "id": "flixfra"
+    }
+  },
+  "brands": {
+    "a18f138c-68fa-4b45-a42f-adb0378e10d3": {
+      "name": "FlixBus",
+      "type": "core",
+      "active": true,
+      "logo": "https://cdn-cf.cms.flixbus.com/drupal-assets/2025-01/flixbus-green.png",
+      "images": [
+        {
+          "url": "https://cdn-cf.cms.flixbus.com/drupal-assets/styles/original/s3/2025-09/FB1.jpg",
+          "sources": [
+            {
+              "sizes": "100vw",
+              "srcset": "https://cdn-cf.cms.flixbus.com/drupal-assets/styles/product_image_300w/s3/2025-09/FB1.jpg 300w, https://cdn-cf.cms.flixbus.com/drupal-assets/styles/product_image_600w/s3/2025-09/FB1.jpg 600w, https://cdn-cf.cms.flixbus.com/drupal-assets/styles/product_image_960w/s3/2025-09/FB1.jpg 960w, https://cdn-cf.cms.flixbus.com/drupal-assets/styles/original/s3/2025-09/FB1.jpg 1200w"
+            }
+          ]
+        },
+        {
+          "url": "https://cdn-cf.cms.flixbus.com/drupal-assets/styles/original/s3/2025-09/FB2.jpeg",
+          "sources": [
+            {
+              "sizes": "100vw",
+              "srcset": "https://cdn-cf.cms.flixbus.com/drupal-assets/styles/product_image_300w/s3/2025-09/FB2.jpeg 300w, https://cdn-cf.cms.flixbus.com/drupal-assets/styles/product_image_600w/s3/2025-09/FB2.jpeg 600w, https://cdn-cf.cms.flixbus.com/drupal-assets/styles/product_image_960w/s3/2025-09/FB2.jpeg 960w, https://cdn-cf.cms.flixbus.com/drupal-assets/styles/original/s3/2025-09/FB2.jpeg 1200w"
+            }
+          ]
+        },
+        {
+          "url": "https://cdn-cf.cms.flixbus.com/drupal-assets/styles/original/s3/2025-09/FB3.jpeg",
+          "sources": [
+            {
+              "sizes": "100vw",
+              "srcset": "https://cdn-cf.cms.flixbus.com/drupal-assets/styles/product_image_300w/s3/2025-09/FB3.jpeg 300w, https://cdn-cf.cms.flixbus.com/drupal-assets/styles/product_image_600w/s3/2025-09/FB3.jpeg 600w, https://cdn-cf.cms.flixbus.com/drupal-assets/styles/product_image_960w/s3/2025-09/FB3.jpeg 960w, https://cdn-cf.cms.flixbus.com/drupal-assets/styles/original/s3/2025-09/FB3.jpeg 1200w"
+            }
+          ]
+        }
+      ],
+      "usps": [],
+      "description": "<p>Le plus grand opérateur de bus en Europe, proposant des trajets abordables vers des milliers de destinations à travers le monde.</p>",
+      "color": "#97D700",
+      "color_light": "#E5F9C0",
+      "color_dark": "#187D00"
+    }
+  },
+  "cities": {
+    "40de8964-8646-11e6-9066-549f350fcb0c": {
+      "name": "Paris",
+      "slug": "paris",
+      "legacy_id": 2015,
+      "id": "40de8964-8646-11e6-9066-549f350fcb0c"
+    },
+    "40dfd612-8646-11e6-9066-549f350fcb0c": {
+      "name": "Toulouse",
+      "slug": "toulouse",
+      "legacy_id": 3728,
+      "id": "40dfd612-8646-11e6-9066-549f350fcb0c"
+    }
+  },
+  "stations": {
+    "dcbd8ba2-9603-11e6-9066-549f350fcb0c": {
+      "id": "dcbd8ba2-9603-11e6-9066-549f350fcb0c",
+      "legacy_id": 2365,
+      "name": "Paris (Porte Maillot)",
+      "slug": "paris",
+      "is_train": false,
+      "importance": 25
+    },
+    "dcc0b0b8-9603-11e6-9066-549f350fcb0c": {
+      "id": "dcc0b0b8-9603-11e6-9066-549f350fcb0c",
+      "legacy_id": 4578,
+      "name": "Paris - Massy",
+      "slug": "paris-massy",
+      "is_train": false,
+      "importance": 21
+    },
+    "dcc0e74b-9603-11e6-9066-549f350fcb0c": {
+      "id": "dcc0e74b-9603-11e6-9066-549f350fcb0c",
+      "legacy_id": 4878,
+      "name": "Toulouse",
+      "slug": "toulouse",
+      "is_train": false,
+      "importance": 100
+    },
+    "dcc5426b-9603-11e6-9066-549f350fcb0c": {
+      "id": "dcc5426b-9603-11e6-9066-549f350fcb0c",
+      "legacy_id": 11558,
+      "name": "Paris (Bercy Seine)",
+      "slug": "paris-bercy",
+      "is_train": false,
+      "importance": 26
+    }
+  },
+  "no_bikes_period": { "from": "01-11-2026", "to": "28-02-2027" },
+  "global_platform_fees": [
+    { "fee_amount": "1.39", "ab_test_flag": null, "ab_test_flag_value": null },
+    { "fee_amount": "1.0", "ab_test_flag": "webc_fxp_1898", "ab_test_flag_value": "1" }
+  ],
+  "platform_fee_in_price_required": true
+}

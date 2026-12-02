@@ -31,16 +31,19 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
-src/scenes.js                     scene action handlers (manifest `scene_actions`)
-src/widgets.js                    dashboard widget handlers (manifest `widgets`)
-src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
-gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+index.js                          SDK wiring only (src/app.js registers the handlers)
+src/app.js                        every SDK handler on the service, actions throw ActionFailure
+src/service.js                    watched stations, refresh timer, minute ticker, states, triggers, actions
+src/flixbus.js                    FlixBus website API client (city search, trip search)
+src/departures.js                 pure: departures of a station, merge, ageing, station/city pick
+src/devices.js                    the station device, its states
+src/scenes.js                     scene action get_next_departures
+src/widgets.js                    dashboard widget departures
+src/messages.js                   texts in en/fr/de/es, ActionFailure
+src/config.js / src/store.js      config normalization / /data/watch.json
+gladys-assistant-integration.json manifest
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys
+test/                             node --test, fake Gladys + recorded answers (test/fixtures/flixbus)
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 
@@ -259,3 +262,27 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
 - Docs `en`, `fr`, `de`, `es` avec les mêmes sections.
 - Chauffe, ouverture, sécurité : ne rien rendre pilotable « comme un thermostat » ou par un assistant
   vocal quand une erreur serait dangereuse (leçon d'OctoPrint).
+
+## FlixBus (API et pièges, 02/12/2026)
+
+- Base `https://global.api.flixbus.com`, API du site, non documentée, **sans clé** pour deux routes
+  seulement : `search/autocomplete/cities?q=&lang=&flixbus_cities_only=false&stations=true` (villes,
+  meilleure d'abord, avec leurs gares et `timezone_offset_seconds`) et
+  `search/service/v4/search?from_city_id=&to_city_id=&departure_date=JJ.MM.AAAA&products={"adult":1}&search_by=cities&include_after_midnight_rides=1`.
+  `search_by=stations` refuse un id de gare (« City not found ») : on cherche ville → ville et on
+  garde les résultats dont `departure.station_id` est la gare suivie.
+- **Interdit** : `gis/v2/timetable/<gare>/departures` (tableau de gare) répond 401 « Missing or
+  invalid api-key », les autres routes `gis/…` 403 : la clé du site n'est pas réutilisée (consigne :
+  pas de contournement). D'où **ni retards ni suppressions**, et une destination obligatoire.
+  `search/service/v2/trip/details?trip=<uid>` répond sans clé (ligne, arrêts) mais sans temps réel.
+- Un résultat de recherche : `departure.date` (ISO avec décalage de la gare), `status`
+  (`available`, `full`), `available.seats`, `legs[].ride_id`. Le jour cherché suit l'heure locale de
+  la gare (décalage tiré des dates reçues, l'heure d'été suit). Les cars passés disparaissent de la
+  réponse. Un même `ride_id` peut revenir pour deux gares d'une ville (21:15 Bercy, 21:50 Massy) et
+  pour deux trajets (correspondances, gares d'arrivée) : dédoublonné par gare.
+- L'autocomplétion renvoie parfois **deux gares de même nom et d'id différents** (« Paris - Aéroport
+  CDG » sous Paris et sous la ville Aéroport CDG) : la liste affiche la ville.
+- Transitous (`api.transitous.org`) a les GTFS FlixBus et BlaBlaCar Bus, avec un peu de temps réel :
+  l'intégration Transitous de tomgermany couvre le tableau d'arrêt ; celle-ci apporte places et
+  complet. Ses `tripId` ne portent pas le `ride_id` FlixBus (appariement seulement par l'heure,
+  ambigu quand deux cars partent à la même minute) : pas de croisement.

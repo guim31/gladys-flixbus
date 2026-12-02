@@ -1,0 +1,132 @@
+[
+  {
+    "score": 60.535694,
+    "country": "fr",
+    "has_train_station": false,
+    "district": "Auvergne-Rhône-Alpes",
+    "name": "Lyon",
+    "legacy_id": 3498,
+    "subdivision_code": null,
+    "location": { "lat": 45.755561, "lon": 4.844977 },
+    "timezone_offset_seconds": 3600,
+    "id": "40df89c1-8646-11e6-9066-549f350fcb0c",
+    "stations": [
+      {
+        "name": "Lyon (Gerland)",
+        "legacy_id": 114123,
+        "id": "9fe81919-2d89-48f4-81a3-322dc4b5614d",
+        "importance_order": 9,
+        "is_train": false
+      },
+      {
+        "name": "Givors",
+        "legacy_id": 16918,
+        "id": "97408152-5e99-4374-9c1e-9bd3ffab223a",
+        "importance_order": 7,
+        "is_train": false
+      },
+      {
+        "name": "Lyon (Bellecour)",
+        "legacy_id": 175093,
+        "id": "a546c464-28ec-42a2-a6dc-1fa708f0fe89",
+        "importance_order": 8,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 20.568014,
+    "country": "fr",
+    "has_train_station": false,
+    "district": "Auvergne-Rhône-Alpes",
+    "name": "Aéroport de Lyon Saint-Exupéry",
+    "legacy_id": 23721,
+    "subdivision_code": null,
+    "location": { "lat": 45.7234181, "lon": 5.0887768 },
+    "timezone_offset_seconds": 3600,
+    "id": "09e56f73-34a7-4b38-bf5f-49443dc4000c",
+    "stations": [
+      {
+        "name": "Aéroport de Lyon",
+        "legacy_id": 15568,
+        "id": "75a0f982-b111-4328-bdff-db3e45d44111",
+        "importance_order": 100,
+        "is_train": false
+      },
+      {
+        "name": "Lyon Saint Exupéry (Terminal 1)",
+        "legacy_id": 194833,
+        "id": "ed0b3992-cd17-4664-9f68-25abff5462e8",
+        "importance_order": 0,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 16.491545,
+    "country": "fr",
+    "has_train_station": false,
+    "district": null,
+    "name": "Lyon Saint Exupéry Airport Train Station",
+    "legacy_id": null,
+    "subdivision_code": null,
+    "location": { "lat": 45.72117219, "lon": 5.075422877 },
+    "timezone_offset_seconds": 3600,
+    "id": "93252de5-5921-46a5-bed1-69e0d90a4ab5",
+    "stations": [],
+    "is_flixbus_city": false
+  },
+  {
+    "score": 14.525807,
+    "country": "ca",
+    "has_train_station": false,
+    "district": null,
+    "name": "Port Severn, ON",
+    "legacy_id": 123343,
+    "subdivision_code": "CA-ON",
+    "location": { "lat": 44.8052405, "lon": -79.7339597 },
+    "timezone_offset_seconds": -18000,
+    "id": "9c18f173-bae2-4747-b164-d6ddcf18e666",
+    "stations": [
+      {
+        "name": "Port Severn",
+        "legacy_id": 113513,
+        "id": "9dc36fd2-add2-465c-b814-d4279bf02050",
+        "importance_order": 0,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  },
+  {
+    "score": 12.818237,
+    "country": "us",
+    "has_train_station": false,
+    "district": null,
+    "name": "Marshall, MN",
+    "legacy_id": 110853,
+    "subdivision_code": "US-MN",
+    "location": { "lat": 44.448423, "lon": -95.7911916 },
+    "timezone_offset_seconds": -21600,
+    "id": "8ea514bb-eb8f-48e6-b305-783bb5ef1020",
+    "stations": [
+      {
+        "name": "Marshall (SW Minnesota State Univ)",
+        "legacy_id": 89573,
+        "id": "0b5c8986-4810-4d0d-9fa7-d24b057335da",
+        "importance_order": 95,
+        "is_train": false
+      },
+      {
+        "name": "Marshall (Dollar Tree)",
+        "legacy_id": 89593,
+        "id": "85425aab-ba4b-45bb-8a8a-c5735d35ba43",
+        "importance_order": 100,
+        "is_train": false
+      }
+    ],
+    "is_flixbus_city": true
+  }
+]
