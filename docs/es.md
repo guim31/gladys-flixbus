@@ -10,7 +10,7 @@ Todo procede de la API pública del sitio de FlixBus: sin cuenta ni clave.
 
 > **Horarios previstos, no tiempo real.** Sin clave, FlixBus publica los horarios y las plazas
 > libres, pero **ni los retrasos ni las cancelaciones**: la integración muestra las horas previstas.
-> Un autobús cancelado simplemente desaparece de los horarios.
+> Un autobús cancelado no se señala.
 
 ## Qué obtiene
 

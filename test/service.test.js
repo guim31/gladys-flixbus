@@ -338,3 +338,57 @@ test('changing a bus in the answer moves the states (fixture helper sanity)', as
   await world.service.refresh();
   assert.equal(lastState(world, device, 'seats'), 2);
 });
+
+test('a destination in the city of the station is refused in red', async (t) => {
+  const world = await createWorld();
+  t.after(() => world.app.stop());
+  const ack = await world.fake.action('add_station', {
+    station: 'Paris (Bercy Seine)',
+    destination: 'Paris',
+  });
+  assert.equal(ack.success, false);
+  assert.match(ack.error.fr, /La gare est à Paris/);
+});
+
+test('one station failing while another answers: one warning, said in the status', async (t) => {
+  const { world } = await bercy(t);
+  await action(world, 'add_station', { station: 'Toulouse', destination: 'Paris' });
+  await create(world, 'Toulouse');
+  const logs = captureLogs(t, 'info');
+  const fetch = world.network.fetch;
+  world.network.fetch = async (url, options) =>
+    url.includes(`from_city_id=${'40dfd612-8646-11e6-9066-549f350fcb0c'}`)
+      ? new Response('{}', { status: 400 })
+      : fetch(url, options);
+  world.service.api.fetch = world.network.fetch;
+  for (let i = 0; i < 2; i += 1) {
+    world.clock.advance(10 * 60000);
+    await world.service.refresh();
+  }
+  assert.deepEqual(
+    logs.map((l) => l.level),
+    ['warn'],
+  );
+  assert.match(world.service.status().en, /Toulouse → Paris — device created — last read failed/);
+  assert.equal(world.fake.connectionStatus.connected, true);
+});
+
+test('sold out fires once per bus, even when seats come back', async (t) => {
+  const world = await createWorld();
+  t.after(() => world.app.stop());
+  await stageEverything(world);
+  const before = world.fake.sceneEvents.length;
+  const key = 'paris-lyon-02.12.2026';
+  const soldOut = world.network.trips[key];
+  world.network.trips[key] = changeBus(soldOut, '2026-12-02T21:15:00+01:00', {
+    status: 'available',
+    available: { seats: 2, bike_slots: 0 },
+  });
+  await world.service.refresh();
+  world.network.trips[key] = soldOut;
+  await world.service.refresh();
+  assert.deepEqual(
+    world.fake.sceneEvents.slice(before).filter((e) => e.key === 'departure_sold_out'),
+    [],
+  );
+});

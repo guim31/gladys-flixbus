@@ -56,7 +56,8 @@ export function parseDepartures(answer, stationId, destination) {
         arrivalTime: String(result.arrival?.date ?? '').slice(11, 16),
         transfers: Math.max(0, legs.length - 1),
         seats: Number.isFinite(seats) && seats >= 0 ? seats : 0,
-        full: result.status === 'full' || !(seats > 0),
+        // An answer without a seat count is not a sold-out bus.
+        full: result.status === 'full' || seats === 0,
         status: String(result.status ?? ''),
       };
       const known = rides.get(ride);

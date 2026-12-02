@@ -10,7 +10,7 @@ from the public API of the FlixBus website: no account, no key.
 
 > **Scheduled times, not real time.** Without a key, FlixBus publishes the timetable and the seats
 > left, but **neither delays nor cancellations**: the integration shows the scheduled times. A
-> cancelled bus simply disappears from the timetable.
+> cancelled bus is not flagged.
 
 ## What you get
 

@@ -71,11 +71,13 @@ export function buildStationDevice(gladys, watch, language) {
     name: clip(`FlixBus · ${watch.name}`, 80),
     external_id: ids.device,
     should_poll: false,
-    // What is needed to watch the station again when /data is lost.
+    // What is needed to watch the station again when /data is lost (as of the
+    // last "Update" of the device in Gladys: destinations added later are not in it).
     params: [
       { name: 'station_id', value: watch.station },
       { name: 'station_name', value: watch.name },
       { name: 'city_id', value: watch.city },
+      { name: 'utc_offset', value: String(watch.offset ?? 0) },
       {
         name: 'destinations',
         value: JSON.stringify(watch.destinations.map(({ id, name }) => ({ id, name }))),

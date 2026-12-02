@@ -88,6 +88,9 @@ export class FlixbusService {
     this.refreshedAt = 0;
     this.attemptedAt = 0;
     this.lastError = null;
+    // Stations whose last read failed while others answered.
+    this.failedWatches = new Set();
+    this.warnedWatches = new Set();
     this.inflight = null;
     this.timer = null;
     this.ticker = null;
@@ -140,10 +143,9 @@ export class FlixbusService {
     this.timer.unref?.();
     // Between two reads, the countdowns and the "time to leave" trigger go on
     // every minute from the last timetable (only the changed states are sent).
+    // It only reads the last timetables: it runs during a slow read too.
     this.ticker = setInterval(() => {
-      if (!this.inflight) {
-        this.tick().catch((err) => logger.error('Countdown failed', err));
-      }
+      this.tick().catch((err) => logger.error('Countdown failed', err));
     }, 60000);
     this.ticker.unref?.();
   }
@@ -208,7 +210,7 @@ export class FlixbusService {
           station,
           name: String(param(device, 'station_name') || station),
           city,
-          offset: 0,
+          offset: Number(param(device, 'utc_offset')) || 0,
           destinations,
         });
         changed = true;
@@ -297,6 +299,7 @@ export class FlixbusService {
       return answers.get(key);
     };
     const boards = new Map();
+    this.failedWatches = new Set();
     for (const watch of watches) {
       const lists = [];
       let complete = true;
@@ -323,7 +326,9 @@ export class FlixbusService {
         }
         lists.push(departures);
       }
-      if (complete) {
+      if (!complete) {
+        this.failedWatches.add(watch.station);
+      } else {
         boards.set(watch.station, { departures: mergeDepartures(lists), at: this.now() });
       }
     }
@@ -361,6 +366,16 @@ export class FlixbusService {
       await this.gladys.setConnectionStatus(true).catch(() => {});
     }
     this.refreshedAt = this.now();
+    // One station failing while the others answer: said once, and when it is back.
+    for (const watch of watches) {
+      const failed = this.failedWatches.has(watch.station);
+      if (failed && !this.warnedWatches.has(watch.station)) {
+        this.warnedWatches.add(watch.station);
+        logger.warn(`Cannot read the buses of ${watch.name}`);
+      } else if (!failed && this.warnedWatches.delete(watch.station)) {
+        logger.info(`Buses of ${watch.name} read again`);
+      }
+    }
     let offsetChanged = false;
     for (const watch of watches) {
       const board = boards.get(watch.station);
@@ -450,7 +465,7 @@ export class FlixbusService {
         memory = {
           at: departure.at,
           soon: new Set(SOON_MINUTES.filter((minutes) => departure.minutes <= minutes)),
-          full: departure.full,
+          soldOut: departure.full,
         };
       } else if (!firstLook) {
         for (const threshold of SOON_MINUTES) {
@@ -464,10 +479,10 @@ export class FlixbusService {
             }
           }
         }
-        if (departure.full && !memory.full) {
+        if (departure.full && !memory.soldOut) {
+          memory.soldOut = true;
           events.push({ key: TRIGGERS.SOLD_OUT, data: this.eventData(watch, departure) });
         }
-        memory.full = departure.full;
       }
       memory.at = departure.at;
       current.set(departure.key, memory);
@@ -654,6 +669,10 @@ export class FlixbusService {
     const [station] = found;
     const destination = { id: cities[0].id, name: clip(cities[0].name, 40) };
     const params = { name: station.name, destination: destination.name };
+    // FlixBus refuses a trip within one city (HTTP 400).
+    if (destination.id === station.city) {
+      throw fail('sameCity', { destination: destination.name });
+    }
     const known = this.watches.find((watch) => watch.station === station.id);
     if (known) {
       if (known.destinations.some((d) => d.id === destination.id)) {
@@ -744,7 +763,12 @@ export class FlixbusService {
       const out = [say(TEXT, lang, 'statusStations', { count: this.watches.length })];
       for (const watch of this.watches) {
         const created = this.isCreated(this.deviceId(watch)) ? 'statusCreated' : 'statusNotCreated';
-        out.push(`• ${watch.name} → ${destinationsOf(watch)} — ${say(TEXT, lang, created)}`);
+        const failed = this.failedWatches.has(watch.station)
+          ? ` — ${say(TEXT, lang, 'statusWatchFailed')}`
+          : '';
+        out.push(
+          `• ${watch.name} → ${destinationsOf(watch)} — ${say(TEXT, lang, created)}${failed}`,
+        );
       }
       if (this.refreshedAt) {
         out.push(

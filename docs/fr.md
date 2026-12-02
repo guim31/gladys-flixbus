@@ -10,7 +10,7 @@ action de scène. Tout vient de l'API publique du site FlixBus : ni compte, ni c
 
 > **Horaires prévus, pas de temps réel.** Sans clé, FlixBus publie les horaires et les places
 > restantes, mais **ni les retards ni les suppressions** : l'intégration affiche les heures prévues.
-> Un car supprimé disparaît simplement des horaires.
+> Un car supprimé n'est pas signalé.
 
 ## Ce que vous obtenez
 

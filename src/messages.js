@@ -46,6 +46,9 @@ export const NAMES = {
 
 export const TEXT = {
   en: {
+    sameCity: ({ destination }) =>
+      `The station is in ${destination}: choose another destination city.`,
+    statusWatchFailed: 'last read failed',
     noDeparture: 'No bus scheduled',
     wait: ({ minutes }) => `${minutes} min`,
     seats: ({ seats }) => `${seats} seats`,
@@ -97,6 +100,9 @@ export const TEXT = {
     nothingAt: ({ station }) => `No FlixBus scheduled from ${station}.`,
   },
   fr: {
+    sameCity: ({ destination }) =>
+      `La gare est à ${destination} : choisissez une autre ville de destination.`,
+    statusWatchFailed: 'dernière lecture en échec',
     noDeparture: 'Aucun car prévu',
     wait: ({ minutes }) => `${minutes} min`,
     seats: ({ seats }) => `${seats} places`,
@@ -151,6 +157,9 @@ export const TEXT = {
     nothingAt: ({ station }) => `Aucun FlixBus prévu au départ de ${station}.`,
   },
   de: {
+    sameCity: ({ destination }) =>
+      `Der Bahnhof liegt in ${destination}: wähle eine andere Zielstadt.`,
+    statusWatchFailed: 'letzte Abfrage fehlgeschlagen',
     noDeparture: 'Kein Bus geplant',
     wait: ({ minutes }) => `${minutes} Min.`,
     seats: ({ seats }) => `${seats} Plätze`,
@@ -204,6 +213,9 @@ export const TEXT = {
     nothingAt: ({ station }) => `Kein FlixBus ab ${station} geplant.`,
   },
   es: {
+    sameCity: ({ destination }) =>
+      `La estación está en ${destination}: elija otra ciudad de destino.`,
+    statusWatchFailed: 'última lectura fallida',
     noDeparture: 'Ningún autobús previsto',
     wait: ({ minutes }) => `${minutes} min`,
     seats: ({ seats }) => `${seats} plazas`,

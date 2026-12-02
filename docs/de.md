@@ -10,7 +10,7 @@ Szenen-Aktion. Alles stammt aus der öffentlichen API der FlixBus-Website: kein 
 
 > **Fahrplanzeiten, keine Echtzeit.** Ohne Schlüssel veröffentlicht FlixBus den Fahrplan und die
 > freien Plätze, aber **weder Verspätungen noch Ausfälle**: Die Integration zeigt die geplanten
-> Zeiten. Ein ausgefallener Bus verschwindet einfach aus dem Fahrplan.
+> Zeiten. Ein ausgefallener Bus wird nicht gemeldet.
 
 ## Was du bekommst
 
